@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Notas Académicas</title>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <i class="fa-solid fa-star"></i>
+        <span>Sistema de Notas Académicas</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="sidebar">
+      <ul>
+        <li class="side-title">Menú</li>
+        <li class="nav-item active" data-target="alumnos"><i class="fa-solid fa-user-graduate"></i> Alumnos</li>
+        <li class="nav-item" data-target="materias"><i class="fa-solid fa-book"></i> Materias</li>
+        <li class="nav-item" data-target="notas"><i class="fa-solid fa-star"></i> Notas</li>
+        <li class="nav-item" data-target="reporte"><i class="fa-solid fa-file-lines"></i> Reporte</li>
+        <li class="nav-item" data-target="config"><i class="fa-solid fa-gear"></i> Configuración</li>
+      </ul>
+    </nav>
+
+    <main class="main">
+      <!-- ALUMNOS -->
+      <section id="alumnos" class="page active">
+        <div class="card-title">Alumnos</div>
+
+        <div class="card form-card">
+          <div class="card-subtitle">Registrar Alumno</div>
+          <div class="form-row">
+            <label class="lbl">Registro:</label>
+            <input id="reg" type="number" placeholder="Registro">
+            <label class="lbl">Grupo:</label>
+            <input id="grupo" type="text" placeholder="Grupo">
+            <button class="btn-add" title="Agregar alumno" id="btnAddAlumno"><i class="fa-solid fa-plus"></i></button>
+          </div>
+
+          <div class="form-row search-row" style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            <label class="lbl"><i class="fa-solid fa-magnifying-glass"></i> Buscar:</label>
+            <input id="searchAlumno" type="text" placeholder="Nombre, registro o grupo...">
+          </div>
+
+          <div class="form-row">
+            <label class="lbl">Nombre:</label>
+            <input id="nombre" type="text" placeholder="Nombre">
+            <label class="lbl">Apellidos:</label>
+            <input id="apaterno" type="text" placeholder="Apellido paterno">
+            <input id="amaterno" type="text" placeholder="Apellido materno">
+            <!-- espacio para alineación -->
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table id="alumnosTable" class="table">
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Nombre</th>
+                <th>Apellido Paterno</th>
+                <th>Apellido Materno</th>
+                <th>Grupo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MATERIAS -->
+      <section id="materias" class="page">
+        <div class="card-title">Materias</div>
+
+        <div class="card form-card">
+          <div class="card-subtitle">Registrar Materia</div>
+          <div class="form-row">
+            <label class="lbl">Materia:</label>
+            <input id="materiaNom" type="text" placeholder="Materia">
+            <label class="lbl">Profesor:</label>
+            <input id="profesor" type="text" placeholder="Profesor">
+            <button class="btn-add" id="btnAddMateria"><i class="fa-solid fa-plus"></i></button>
+          </div>
+
+          <div class="form-row search-row" style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            <label class="lbl"><i class="fa-solid fa-magnifying-glass"></i> Buscar:</label>
+            <input id="searchMateria" type="text" placeholder="Materia o profesor..." style="flex:2">
+            <input id="filterMateriaGrupo" type="text" placeholder="Filtrar por Grupo..." style="flex:1">
+          </div>
+
+          <div class="form-row assign-row" style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            <div class="card-subtitle" style="font-size: 1rem; margin-bottom: 0.5rem;">Asignar a Grupo</div>
+            <label class="lbl">Grupo:</label>
+            <input id="assignGrupo" type="text" placeholder="Ej: 5A" style="width: 100px;">
+            <label class="lbl">Materia:</label>
+            <select id="assignMateriaSel"></select>
+            <button class="btn-add" id="btnAssignGroup" title="Asignar a todo el grupo"><i
+                class="fa-solid fa-users-gear"></i></button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table id="materiasTable" class="table">
+            <thead>
+              <tr>
+                <th>Clave</th>
+                <th>Materia</th>
+                <th>Profesor</th>
+                <th>No. de Alumnos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTAS -->
+      <section id="notas" class="page">
+        <div class="card-title">Notas</div>
+
+        <div class="card form-card">
+          <div class="card-subtitle">Registrar Nota</div>
+          <div class="form-row">
+            <label class="lbl">Alumno:</label>
+            <select id="selAlumno"></select>
+
+            <label class="lbl">Materia:</label>
+            <select id="selMateria"></select>
+
+            <label class="lbl">Nota:</label>
+            <input id="notaValor" type="number" min="0" max="100" placeholder="0-100">
+
+            <button class="btn-add" id="btnAddNota"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table id="notasTable" class="table">
+            <thead>
+              <tr>
+                <th>Clave</th>
+                <th>Materia</th>
+                <th>Alumno</th>
+                <th>Nota</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTE / PROMEDIO -->
+      <section id="reporte" class="page">
+        <div class="card-title">Reporte de Alumno</div>
+
+        <div class="reporte-container">
+
+          <!-- SELECT DEL ALUMNO -->
+          <div class="reporte-select">
+            <label>Reporte de Alumno</label>
+            <select id="reporteAlumnoSelect">
+              <option value="">-- Selecciona alumno --</option>
+            </select>
+          </div>
+
+          <div class="reporte-body">
+
+            <!-- DATOS DEL ALUMNO -->
+            <div class="reporte-datos">
+              <h3>Datos del Alumno</h3>
+
+              <div class="form-grid">
+
+                <div class="form-group">
+                  <label>Registro:</label>
+                  <input type="text" id="repRegistro" disabled>
+                </div>
+
+                <div class="form-group">
+                  <label>Grupo:</label>
+                  <input type="text" id="repGrupo" disabled>
+                </div>
+
+                <div class="form-group">
+                  <label>Nombre:</label>
+                  <input type="text" id="repNombre" disabled>
+                </div>
+
+                <div class="form-group">
+                  <label>Apellidos:</label>
+                  <input type="text" id="repApellidos" disabled>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PROMEDIO GENERAL -->
+            <div class="reporte-promedio">
+              <h3>Promedio General</h3>
+
+              <div class="promedio-box" id="promValue">
+                --
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TABLA DE NOTAS -->
+          <table class="table" id="reporteTable">
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Materia</th>
+                <th>Nota</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <!-- CONFIGURACIÓN -->
+      <section id="config" class="page">
+        <div class="card-title">Configuración</div>
+        <div class="card form-card">
+          <div class="card-subtitle">Parámetros del Sistema</div>
+          <div class="form-row">
+            <label class="lbl">Calif. Aprobatoria:</label>
+            <input id="configMinAprob" type="number" min="0" max="100">
+            <button class="btn-add" id="btnSaveConfig" title="Guardar"><i class="fa-solid fa-save"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
